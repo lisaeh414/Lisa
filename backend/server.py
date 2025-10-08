@@ -237,15 +237,15 @@ class NewsScrapingService:
     async def detect_nato_article5(self, content: str) -> tuple[bool, str]:
         """Detect mentions of NATO Article 5"""
         article5_patterns = [
-            r'(?i)article\s*5',
-            r'(?i)article\s*v',
-            r'(?i)collective\s*defense',
-            r'(?i)attack\s*on\s*one\s*is\s*an\s*attack\s*on\s*all',
-            r'(?i)nato\s*.*\s*collective\s*response'
+            r'article\s*5',
+            r'article\s*v',
+            r'collective\s*defense',
+            r'attack\s*on\s*one\s*is\s*an\s*attack\s*on\s*all',
+            r'nato\s*.*\s*collective\s*response'
         ]
         
         for pattern in article5_patterns:
-            matches = re.findall(pattern, content)
+            matches = re.findall(pattern, content, re.IGNORECASE)
             if matches:
                 # Find context around the match
                 context_pattern = rf'.{{0,100}}{pattern}.{{0,100}}'
